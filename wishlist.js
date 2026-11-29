@@ -24,7 +24,7 @@ window.WISHLIST = {
       category: "Clothing",
       note: "Size XL. White, dark gray, or brown.",
       link: "https://www.abercrombie.com/shop/us/p/premium-heavyweight-20-tee-58965824",
-      image: "https://img.abercrombie.com/is/image/anf/KIC_124-5002-00407-100_prod1?policy=product-medium&wid=800&hei=1000",
+      image: "https://img.abercrombie.com/is/image/anf/KIC_124-5168-00438-130_prod1?policy=product-medium&wid=800&hei=1000",
       bg: "#ebe9ec",
     },
     {
