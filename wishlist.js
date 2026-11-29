@@ -112,16 +112,6 @@ window.WISHLIST = {
       bg: "#ffffff",
     },
 
-    // ---------- Tech ----------
-    {
-      name: "AirPods Pro 3",
-      brand: "Apple",
-      category: "Tech",
-      link: "https://www.target.com/p/-/A-85978609",
-      image: "https://target.scene7.com/is/image/Target/GUEST_d1b8c229-751b-430b-a0fb-521d7777a784?wid=1200&hei=1200&fmt=pjpeg",
-      bg: "#ffffff",
-    },
-
     // ---------- Books ----------
     {
       name: "A Dictionary of Color Combinations",
