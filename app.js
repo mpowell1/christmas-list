@@ -69,15 +69,15 @@
     const row = el("div", "actions");
     if (item.link) {
       const where = store(item.link);
-      const label = where ? `View on ${where}` : "View item";
-      for (const cls of ["buy", "link"]) {
-        const a = el("a", cls, cls === "buy" ? label : "View");
-        a.href = item.link;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.setAttribute("aria-label", `${item.name}: ${label} (opens in a new tab)`);
-        row.appendChild(a);
-      }
+      const a = el("a", "buy", "View");
+      a.insertAdjacentHTML("beforeend",
+        '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>');
+      a.href = item.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      // The visible label is short; screen readers still hear the item and the store.
+      a.setAttribute("aria-label", `View ${item.name}${where ? ` on ${where}` : ""} (opens in a new tab)`);
+      row.appendChild(a);
     }
     return row;
   }

@@ -385,7 +385,7 @@ main {
 }
 
 /* Store buttons: small frosted-glass pills, matching the category tabs */
-.buy, .link {
+.buy {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -401,14 +401,16 @@ main {
   text-decoration: none;
   transition: background .25s, box-shadow .25s, transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
-.buy:hover, .link:hover { background: var(--pill-fill); box-shadow: var(--pill-shadow); }
-.buy:active, .link:active { transform: scale(.96); }
-.link { padding: 0 16px; }
+.buy:hover { background: var(--pill-fill); box-shadow: var(--pill-shadow); }
+.buy:active { transform: scale(.96); }
+.buy { gap: 6px; padding: 0 14px 0 18px; }
+.buy svg { width: 14px; height: 14px; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+.buy:hover svg { transform: translateX(2px); }
 @media (prefers-reduced-transparency: reduce) {
-  .buy, .link { background: var(--pill-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .buy { background: var(--pill-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
-  .buy, .link { box-shadow: inset 0 0 0 1.5px var(--label); }
+  .buy { box-shadow: inset 0 0 0 1.5px var(--label); }
 }
 
 .empty { padding: 48px 0; color: var(--secondary); }
@@ -442,7 +444,7 @@ footer p { margin: 0; }
     margin: -11px 0;                   /* bigger hit area, same visual spacing */
     padding: 0 12px 0 0;
   }
-  .buy, .link { min-height: 44px; }
+  .buy { min-height: 44px; }
 }
 
 /* ---------- Arrival: the headline settles in once ---------- */
@@ -477,6 +479,4 @@ html.filtering .shelf { view-transition-name: shelf; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
   .tile { border-radius: 14px; }
   .item h3 { font-size: 1.0625rem; }
-  .item .buy { display: none; }            /* the text link carries the action at this size */
 }
-@media (min-width: 601px) { .item .link { display: none; } }
