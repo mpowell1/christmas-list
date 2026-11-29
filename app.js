@@ -13,15 +13,6 @@
   $("subtitle").textContent = data.subtitle || "";
   if (data.footnote) $("footnote").textContent = data.footnote;
 
-  (function countdown() {
-    const now = new Date();
-    const y = now.getFullYear();
-    if (now.getMonth() === 11 && now.getDate() === 25) return ($("countdown").textContent = "Merry Christmas.");
-    let target = new Date(y, 11, 25);
-    if (now > target) target = new Date(y + 1, 11, 25);
-    const days = Math.round((target - new Date(y, now.getMonth(), now.getDate())) / 86400000);
-    $("countdown").textContent = days === 1 ? "Christmas is tomorrow." : `${days} days to go.`;
-  })();
 
   // ---------- Helpers ----------
   function el(tag, cls, text) {
