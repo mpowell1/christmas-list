@@ -65,6 +65,16 @@ window.WISHLIST = {
       bg: "#e8e8e8",
     },
     {
+      name: "Tubulaire Socks",
+      brand: "3AM Latte",
+      category: "Clothing",
+      note: "Size L. Vanilla or milk.",
+      link: "https://www.3am-latte.com/products/vanilla",
+      image: "https://cdn.shopify.com/s/files/1/0589/0729/5898/files/Vanilla_V2_Fixed.png?v=1741036782&width=1080",
+      bg: "#f5f2ec",
+      fill: true,
+    },
+    {
       name: "9060",
       brand: "New Balance",
       category: "Clothing",
