@@ -30,5 +30,5 @@ Double-click `index.html`, or run `python3 -m http.server` in this folder and op
 | `app.js` | Filters and cards |
 | `styles.css` | Look and feel |
 | `images/forest.jpg` | Landing page photo |
-| `images/share.jpg` | Preview image shown when the link is shared |
+| `images/share-merry-christmas.jpg` | Preview image shown when the link is shared |
 | `publish.sh` | One-step publish |
