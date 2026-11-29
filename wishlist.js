@@ -65,7 +65,7 @@ window.WISHLIST = {
       bg: "#e8e8e8",
     },
     {
-      name: "Tubulaire Socks",
+      name: "Socks",
       brand: "3AM Latte",
       category: "Clothing",
       note: "Size L. Vanilla or milk.",
