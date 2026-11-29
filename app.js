@@ -98,7 +98,7 @@
     if (!b) return;
     if (instant) thumb.style.transition = "none";
     thumb.style.width = `${b.offsetWidth}px`;
-    thumb.style.transform = `translateX(${b.offsetLeft - 2}px)`;
+    thumb.style.transform = `translateX(${b.offsetLeft}px)`;
     if (instant) requestAnimationFrame(() => (thumb.style.transition = ""));
     // Keep the chosen category in view when the control scrolls sideways on phones.
     const left = b.offsetLeft, right = left + b.offsetWidth;

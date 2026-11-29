@@ -12,9 +12,13 @@
   --link: #0066cc;
   --action: #0071e3;
   --action-hover: #0077ed;
-  --seg-bg: rgba(118, 118, 128, .12);
-  --seg-thumb: #ffffff;
-  --bar: rgba(251, 251, 253, .76);
+  --glass-fill: rgba(255, 255, 255, .58);
+  --glass-rim: rgba(255, 255, 255, .95);
+  --glass-edge: rgba(0, 0, 0, .07);
+  --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, .22), 0 2px 6px rgba(0, 0, 0, .05);
+  --pill-fill: rgba(255, 255, 255, .96);
+  --pill-shadow: 0 3px 10px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .06), inset 0 1px 0 #fff, inset 0 0 0 .5px rgba(0, 0, 0, .05);
+  --pill-hover: rgba(118, 118, 128, .1);
   --font: "Satoshi", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --measure: 1120px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -30,9 +34,13 @@
     --secondary: #a1a1a6;
     --separator: rgba(255, 255, 255, .14);
     --link: #2997ff;
-    --seg-bg: rgba(118, 118, 128, .24);
-    --seg-thumb: #636366;
-    --bar: rgba(0, 0, 0, .72);
+    --glass-fill: rgba(40, 40, 44, .5);
+    --glass-rim: rgba(255, 255, 255, .16);
+    --glass-edge: rgba(255, 255, 255, .09);
+    --glass-shadow: 0 12px 34px -10px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3);
+    --pill-fill: rgba(255, 255, 255, .17);
+    --pill-shadow: 0 3px 10px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 .5px rgba(255, 255, 255, .08);
+    --pill-hover: rgba(255, 255, 255, .08);
   }
 }
 
@@ -110,30 +118,43 @@ h1 {
   letter-spacing: -.01em;
 }
 
-/* ---------- Floating control bar ---------- */
+/* ---------- Category tabs: a floating capsule of Liquid Glass ---------- */
 .bar {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid transparent;
+  pointer-events: none;            /* only the capsule itself takes taps */
 }
-.bar.stuck { border-bottom-color: var(--separator); }
-
-@media (prefers-reduced-transparency: reduce) {
-  .bar { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Scroll edge: once the bar floats, content fades out beneath it */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  background: linear-gradient(var(--page) 35%, color-mix(in srgb, var(--page) 60%, transparent) 70%, transparent);
+  opacity: 0;
+  transition: opacity .3s ease;
 }
+.bar.stuck::before { opacity: 1; }
 
 .bar-inner {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 10px var(--pad-r) 10px var(--pad-l);
+  padding: 12px var(--pad-r) 12px var(--pad-l);
+}
+
+.glass {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  pointer-events: auto;
 }
 
 .segmented {
@@ -141,44 +162,59 @@ h1 {
   display: flex;
   min-width: 0;
   gap: 2px;
-  padding: 2px;
   overflow-x: auto;
-  border-radius: 10px;
-  background: var(--seg-bg);
+  border-radius: 999px;
   scrollbar-width: none;
 }
 .segmented::-webkit-scrollbar { display: none; }
-.segmented.more-right { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
-.segmented.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
-.segmented.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.segmented.more-right { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.segmented.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.segmented.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 
 .segmented button {
   position: relative;
   z-index: 1;
   flex: none;
-  min-height: 32px;
-  padding: 0 14px;
+  min-height: 36px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--label);
+  color: var(--secondary);
   font: inherit;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 500;
   cursor: pointer;
+  transition: color .25s, background .25s, transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
-.segmented button[aria-pressed="true"] { font-weight: 700; }
+.segmented button[aria-pressed="true"] { color: var(--label); font-weight: 700; }
+@media (hover: hover) {
+  .segmented button:not([aria-pressed="true"]):hover { color: var(--label); background: var(--pill-hover); }
+}
+.segmented button:active { transform: scale(.95); }
+.segmented button:focus-visible { outline-offset: -2px; border-radius: 999px; }
+
+/* The selected tab: a brighter drop of glass that glides between tabs */
 .segmented .thumb {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  border-radius: 8px;
-  background: var(--seg-thumb);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04);
-  transition: transform .4s cubic-bezier(.3, 1.2, .4, 1), width .4s cubic-bezier(.3, 1.2, .4, 1);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--pill-fill);
+  box-shadow: var(--pill-shadow);
+  transition: transform .5s cubic-bezier(.3, 1.25, .4, 1), width .5s cubic-bezier(.3, 1.25, .4, 1);
 }
 
+/* Accessibility: solid when transparency is reduced, crisper when contrast is raised */
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .glass { box-shadow: inset 0 0 0 1.5px var(--label); }
+  .segmented .thumb { box-shadow: inset 0 0 0 1.5px var(--label); }
+  .segmented button { color: var(--label); }
+}
 
 /* ---------- Shelf: products sit on the page, not in boxes ---------- */
 main {
@@ -376,7 +412,7 @@ footer p { margin: 0; }
 
 /* ---------- Touch: comfortable targets ---------- */
 @media (pointer: coarse) {
-  .segmented button { min-height: 40px; padding: 0 16px; font-size: .9375rem; }
+  .segmented button { min-height: 40px; padding: 0 16px; }
   .link, .home {
     display: inline-flex;
     align-items: center;
@@ -404,8 +440,8 @@ html.filtering .shelf { view-transition-name: shelf; }
 
 /* ---------- Compact ---------- */
 @media (max-width: 600px) {
-  .bar-inner { flex-wrap: wrap; }
-  .segmented { flex: 1 1 100%; }
+  .glass { display: flex; width: 100%; }
+  .segmented { flex: 1 1 auto; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
   .tile { border-radius: 14px; }
   .item h3 { font-size: 1.0625rem; }
