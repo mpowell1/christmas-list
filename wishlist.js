@@ -14,16 +14,6 @@
 //   card      for gift cards without a photo: { label: "Store name", color: "#1c2a3a" }
 window.WISHLIST = {
   title: "Michael's Wishlist",
-  owner: "Michael",
-
-  // "Got it" marks: lets gift-givers mark what they're buying. Paste your
-  // Supabase project URL and anon (public) key here to switch it on; leave them
-  // empty to keep it off. Setup steps are in README.md.
-  claims: {
-    url: "",
-    key: "",
-  },
-
   subtitle: "A few things I'd love this Christmas.",
   footnote: "Sizes and colors are in each note.",
   items: [

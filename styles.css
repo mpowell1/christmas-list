@@ -375,74 +375,6 @@ footer p { margin: 0; }
 .home { color: var(--secondary); text-decoration: none; }
 .home:hover { color: var(--label); }
 
-/* ---------- "Got it" marks (only shown to gift-givers who opt in) ---------- */
-.giver { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; }
-.giver-toggle {
-  min-height: 36px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--seg-bg);
-  color: var(--label);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background .2s;
-}
-.giver-toggle:hover { background: rgba(118, 118, 128, .2); }
-.giver-toggle[aria-pressed="true"] { background: var(--label); color: var(--page); }
-.giver-status { margin: 0; color: var(--secondary); font-size: .875rem; }
-
-.claim {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--separator);
-}
-.claim-btn {
-  min-height: 36px;
-  padding: 0 16px;
-  border: 1px solid var(--separator);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--label);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background .2s, border-color .2s;
-}
-.claim-btn:hover { border-color: var(--label); }
-.claim-btn:disabled, .claim-undo:disabled { opacity: .6; cursor: default; }
-.claim-note { color: var(--secondary); font-size: .875rem; }
-.claim-undo {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--link);
-  font: inherit;
-  font-size: .875rem;
-  cursor: pointer;
-}
-
-.tile.taken img, .tile.taken .card-art { opacity: .35; filter: grayscale(1); transition: opacity .3s, filter .3s; }
-.taken-label {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 1;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--label);
-  color: var(--page);
-  font-size: .75rem;
-  font-weight: 700;
-}
-
 /* ---------- Touch: comfortable targets ---------- */
 @media (pointer: coarse) {
   .segmented button { min-height: 40px; padding: 0 16px; font-size: .9375rem; }
@@ -454,8 +386,6 @@ footer p { margin: 0; }
     padding: 0 12px 0 0;
   }
   .buy { min-height: 44px; }
-  .giver-toggle, .claim-btn { min-height: 44px; }
-  .claim-undo { min-height: 44px; }
 }
 
 /* ---------- Page and filter transitions ---------- */
