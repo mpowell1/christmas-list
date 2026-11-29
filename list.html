@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <title>Wishlist</title>
+  <meta name="description" content="A few things I'd love this Christmas.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1d1f'/><path d='M9 14h14v10H9zM8 11h16v3H8zM16 11v13' stroke='white' stroke-width='1.6' fill='none' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=35">
+</head>
+<body>
+  <a class="skip" href="#shelf">Skip to the list</a>
+
+  <header class="intro">
+    <h1 id="title">Wishlist</h1>
+    <p class="lede"><span id="subtitle"></span> <span id="countdown" class="countdown"></span></p>
+  </header>
+
+  <nav class="bar" aria-label="Filter by category">
+    <div class="bar-inner">
+      <div class="segmented" id="filters" role="group" aria-label="Category"></div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="shelf" id="shelf"></div>
+    <p class="empty" id="empty" hidden>Nothing in this category. Choose All to see everything.</p>
+  </main>
+
+  <footer>
+    <p id="footnote">Sizes and colors are in each note.</p>
+    <a class="home" href="index.html">Back to the start</a>
+  </footer>
+
+  <script src="wishlist.js?v=35"></script>
+  <script src="app.js?v=35"></script>
+</body>
+</html>

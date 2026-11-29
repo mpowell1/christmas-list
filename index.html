@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Merry Christmas</title>
+  <meta name="description" content="A few things I'd love this Christmas.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1d1f'/><path d='M9 14h14v10H9zM8 11h16v3H8zM16 11v13' stroke='white' stroke-width='1.6' fill='none' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap">
+  <link rel="preload" as="image" href="images/forest.jpg">
+  <link rel="prefetch" href="list.html">
+  <style>
+    :root {
+      --font: "Satoshi", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* The photo, full screen */
+    .scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+    }
+    /* A soft darkening behind the words so they read on snow and sky alike */
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0, 0, 0, .45), rgba(0, 0, 0, .12) 70%, rgba(0, 0, 0, .3));
+    }
+
+    /* Snow, drifting between the photo and the words */
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2.5s ease;
+    }
+    #snow.on { opacity: 1; }
+
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+    main {
+      position: relative;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: clamp(28px, 5vh, 48px);
+      min-height: 100%;
+      min-height: 100dvh;
+      padding: calc(24px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, min(11vw, 19vh), 9rem);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.03em;
+      text-shadow: 0 2px 30px rgba(0, 0, 0, .35);
+    }
+    h1 .line { display: block; white-space: nowrap; }
+    h1 .ch { display: inline-block; }
+
+    .enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      color: #1d1d1f;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: background .2s, transform .2s;
+    }
+    .enter:hover { background: #fff; transform: scale(1.02); }
+    .enter:active { transform: scale(.98); }
+    .enter:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .enter svg { width: 14px; height: 14px; transition: transform .2s; }
+    .enter:hover svg { transform: translateX(3px); }
+
+    /* The one moment: the forest settles in, the greeting arrives letter by letter,
+       then the way in appears. */
+    @media (prefers-reduced-motion: no-preference) {
+      .scene img { animation: settle 3.2s cubic-bezier(.2, .7, .2, 1) both; }
+      @keyframes settle { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+
+      h1 .ch {
+        animation: letter 1.1s cubic-bezier(.2, .7, .2, 1) both;
+        animation-delay: calc(.7s + var(--i) * 55ms);
+      }
+      @keyframes letter {
+        from { opacity: 0; filter: blur(10px); transform: translateY(.18em); }
+        to   { opacity: 1; filter: none; transform: none; }
+      }
+
+      .enter { animation: rise .9s cubic-bezier(.2, .7, .2, 1) 1.9s both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+      .enter:hover { animation: none; }
+
+      body.leaving main { transition: opacity .45s ease; opacity: 0; }
+      body.leaving .scene img { transition: transform .6s ease, opacity .6s ease; transform: scale(1.04); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <img src="images/forest.jpg" alt="">
+  </div>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <h1 aria-label="Merry Christmas" id="greeting">
+      <span class="line">Merry</span>
+      <span class="line">Christmas</span>
+    </h1>
+    <a class="enter" href="list.html" id="enter">
+      See my wishlist
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg>
+    </a>
+  </main>
+
+  <script>
+    // Split the greeting into letters for the staggered entrance.
+    (function () {
+      let i = 0;
+      document.querySelectorAll("#greeting .line").forEach((line) => {
+        const text = line.textContent;
+        line.textContent = "";
+        line.setAttribute("aria-hidden", "true");
+        for (const c of text) {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          s.style.setProperty("--i", i++);
+          line.appendChild(s);
+        }
+      });
+
+      // A short fade on the way in to the list.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("enter").addEventListener("click", (e) => {
+        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        const href = e.currentTarget.href;
+        document.body.classList.add("leaving");
+        setTimeout(() => { location.href = href; }, 450);
+      });
+      // If someone comes back with the browser's back button, show the page again.
+      window.addEventListener("pageshow", () => document.body.classList.remove("leaving"));
+
+      // Gentle snow: sparse, in three depths, nearer flakes larger, softer and quicker.
+      if (reduce) return;
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      let w, h, flakes = [], raf, last = 0;
+
+      function size() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = innerWidth; h = innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(120, (w * h) / 11000));
+        flakes = Array.from({ length: count }, () => flake(true));
+      }
+
+      function flake(anywhere) {
+        const z = Math.random();                       // 0 far … 1 near
+        return {
+          x: Math.random() * w,
+          y: anywhere ? Math.random() * h : -10,
+          r: 0.6 + z * z * 2.6,
+          a: 0.35 + z * 0.5,
+          vy: 12 + z * 38,                              // px per second
+          sway: 6 + z * 14,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.3 + Math.random() * 0.5,
+        };
+      }
+
+      function frame(t) {
+        const dt = Math.min(0.05, (t - (last || t)) / 1000);
+        last = t;
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.phase += f.freq * dt;
+          f.y += f.vy * dt;
+          const x = f.x + Math.sin(f.phase) * f.sway;
+          if (f.y > h + 10) Object.assign(f, flake(false));
+          ctx.globalAlpha = f.a;
+          ctx.beginPath();
+          ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      size();
+      addEventListener("resize", size);
+      document.addEventListener("visibilitychange", () => {
+        cancelAnimationFrame(raf);
+        if (!document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
+      });
+      // Let the forest and greeting arrive first, then the snow drifts in.
+      setTimeout(() => { canvas.classList.add("on"); raf = requestAnimationFrame(frame); }, 1200);
+    })();
+  </script>
+</body>
+</html>
