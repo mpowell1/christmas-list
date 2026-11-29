@@ -158,16 +158,144 @@
   bar.before(sentinel);
   new IntersectionObserver(([e]) => bar.classList.toggle("stuck", !e.isIntersecting)).observe(sentinel);
 
+  // ---------- "Got it" marks ----------
+  // Gift-givers can mark a gift as taken so nobody doubles up. Everything here is
+  // hidden until a visitor opts in, so the list's owner never sees spoilers.
+  // Claims live in a small Supabase table (setup steps are in the README).
+  const cfg = data.claims || {};
+  const claimsOn = Boolean(cfg.url && cfg.key);
+  const owner = data.owner || "them";
+  const local = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+  const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const idOf = (it) => it.id || slug(it.name);
+
+  let giver = claimsOn && local.get("giver") === "1";
+  let taken = new Set();
+  let mine = new Set(JSON.parse(local.get("mine") || "[]"));
+  let me = local.get("me");
+  if (claimsOn && !me) {
+    me = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    local.set("me", me);
+  }
+
+  const api = (path, opts = {}) =>
+    fetch(`${String(cfg.url).replace(/\/$/, "")}/rest/v1/${path}`, {
+      ...opts,
+      headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json", ...(opts.headers || {}) },
+    });
+  const saveMine = () => local.set("mine", JSON.stringify([...mine]));
+
+  async function loadClaims() {
+    const r = await api("claims?select=item_id");
+    if (!r.ok) throw new Error(`load ${r.status}`);
+    taken = new Set((await r.json()).map((x) => x.item_id));
+    mine = new Set([...mine].filter((id) => taken.has(id)));
+    saveMine();
+  }
+
+  async function claim(id) {
+    const r = await api("claims", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ item_id: id, claimed_by: me }),
+    });
+    if (r.status === 409) { taken.add(id); return "gone"; }   // someone got there first
+    if (!r.ok) throw new Error(`claim ${r.status}`);
+    taken.add(id); mine.add(id); saveMine();
+    return "ok";
+  }
+
+  async function unclaim(id) {
+    const r = await api("rpc/unclaim", { method: "POST", body: JSON.stringify({ p_item: id, p_by: me }) });
+    if (!r.ok) throw new Error(`unclaim ${r.status}`);
+    taken.delete(id); mine.delete(id); saveMine();
+  }
+
+  // The opt-in switch under the intro, and a one-line status.
+  const giverBar = el("div", "giver");
+  const giverBtn = el("button", "giver-toggle");
+  giverBtn.type = "button";
+  const giverStatus = el("p", "giver-status");
+  giverStatus.setAttribute("aria-live", "polite");
+  giverBar.append(giverBtn, giverStatus);
+  if (claimsOn) document.querySelector(".intro").appendChild(giverBar);
+
+  function paintGiver(message) {
+    giverBtn.textContent = giver ? "Hide what's taken" : "Buying a gift? See what's taken";
+    giverBtn.setAttribute("aria-pressed", String(giver));
+    giverBtn.title = giver ? "" : `Shows which gifts are already spoken for. ${owner}, no peeking.`;
+    const n = items.filter((i) => taken.has(idOf(i))).length;
+    giverStatus.textContent = message || (giver ? (n ? `${n} of ${items.length} gifts are taken.` : "Nothing's taken yet.") : "");
+    giverStatus.hidden = !giverStatus.textContent;
+  }
+
+  async function refresh() {
+    try { await loadClaims(); paintGiver(); }
+    catch (e) { paintGiver("Couldn't load what's taken. Check your connection and try again."); }
+    render();
+  }
+
+  giverBtn.addEventListener("click", () => {
+    giver = !giver;
+    local.set("giver", giver ? "1" : null);
+    paintGiver(giver ? "Loading…" : "");
+    if (giver) refresh(); else render();
+  });
+  document.addEventListener("visibilitychange", () => { if (giver && !document.hidden) refresh(); });
+
+  function claimRow(it, li) {
+    const id = idOf(it);
+    const row = el("div", "claim");
+    const busy = (b, label) => { b.disabled = true; b.textContent = label; };
+    if (mine.has(id)) {
+      row.append(el("span", "claim-note", "You're getting this."));
+      const undo = el("button", "claim-undo", "Undo");
+      undo.type = "button";
+      undo.addEventListener("click", async () => {
+        busy(undo, "Undoing…");
+        try { await unclaim(id); paintGiver(); } catch (e) { paintGiver("Couldn't undo that. Try again in a moment."); }
+        li.replaceWith(item(it));
+      });
+      row.append(undo);
+    } else if (taken.has(id)) {
+      row.append(el("span", "claim-note", "Someone's getting this."));
+    } else {
+      const b = el("button", "claim-btn", "I'll get this");
+      b.type = "button";
+      b.setAttribute("aria-label", `I'll get ${it.name}`);
+      b.addEventListener("click", async () => {
+        busy(b, "Saving…");
+        try {
+          const result = await claim(id);
+          paintGiver(result === "gone" ? `Someone just took ${it.name}.` : "");
+        } catch (e) { paintGiver("Couldn't save that. Check your connection and try again."); }
+        li.replaceWith(item(it));
+      });
+      row.append(b);
+    }
+    return row;
+  }
+
   // ---------- Shelf ----------
   function item(it) {
     const li = el("li", "item");
-    li.appendChild(tile(it));
+    const t = tile(it);
+    const isTaken = giver && taken.has(idOf(it));
+    if (isTaken) {
+      t.classList.add("taken");
+      t.appendChild(el("span", "taken-label", mine.has(idOf(it)) ? "Yours" : "Taken"));
+    }
+    li.appendChild(t);
     const text = el("div", "text");
     if (it.brand) text.appendChild(el("p", "brand", it.brand));
     text.appendChild(el("h3", "", it.name));
     if (it.note) text.appendChild(el("p", "note", it.note));
     if (it.priority >= 3) text.appendChild(el("p", "wanted", "Most wanted"));
     text.appendChild(actions(it));
+    if (giver) text.appendChild(claimRow(it, li));
     li.appendChild(text);
     return li;
   }
@@ -202,4 +330,5 @@
     $("empty").hidden = list.length > 0;
   }
   render();
+  if (claimsOn) { paintGiver(giver ? "Loading…" : ""); if (giver) refresh(); }
 })();
