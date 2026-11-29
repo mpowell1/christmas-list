@@ -74,6 +74,15 @@ window.WISHLIST = {
       bg: "#f1f1f1",
     },
     {
+      name: "Task Coat",
+      brand: "Katin",
+      category: "Clothing",
+      note: "Size L. Denim, not camo.",
+      link: "https://katinusa.com/products/task-coat?variant=44207433220230",
+      image: "https://cdn.shopify.com/s/files/1/0802/7401/files/katin-fa26-shirt-jackets-task-coat-denim-ecom-flat-lay-01-front-v2.jpg?width=1200",
+      bg: "#f2f2f2",
+    },
+    {
       name: "Scents from Le Labo",
       link: "https://www.lelabofragrances.com/",
       category: "Fragrance",
@@ -109,6 +118,25 @@ window.WISHLIST = {
       note: "Bass preamp and DI pedal.",
       link: "https://www.guitarcenter.com/Aguilar/Tonehammer-V2-Preamp-Bass-Effects-Pedal-Silver-1500000440308.gc",
       image: "https://media.guitarcenter.com/is/image/MMGS7/M15385000001000-00-1000x1000.jpg",
+      bg: "#ffffff",
+    },
+    {
+      name: "Rumble 100 Bass Combo Amp (1x12)",
+      brand: "Fender",
+      category: "Bass gear",
+      note: "Ivory.",
+      link: "https://www.musiciansfriend.com/amplifiers-effects/fender-rumble-100-100w-1x12-bass-combo-amp-/m16099000001000",
+      image: "https://media.musiciansfriend.com/is/image/MMGS7/M16099000001000-00-1000x1000.jpg",
+      bg: "#ffffff",
+    },
+
+    // ---------- Tech ----------
+    {
+      name: "AirPods Pro 3",
+      brand: "Apple",
+      category: "Tech",
+      link: "https://www.target.com/p/-/A-85978609",
+      image: "https://target.scene7.com/is/image/Target/GUEST_d1b8c229-751b-430b-a0fb-521d7777a784?wid=1200&hei=1200&fmt=pjpeg",
       bg: "#ffffff",
     },
 
