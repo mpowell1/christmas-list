@@ -214,7 +214,12 @@ window.WISHLIST = {
     },
 
     // ---------- Gift cards ----------
-    { name: "Abercrombie & Fitch gift card", category: "Gift cards", card: { label: "Abercrombie & Fitch", color: "#1c2a3a" } },
+    {
+      name: "Abercrombie & Fitch gift card",
+      category: "Gift cards",
+      link: "https://giftcards.abercrombie.com/gifter/digital?culture=en-us&callbackUrl=https%3A%2F%2Fwww.abercrombie.com%2Fapi%2Fbags%2Fv3%2Fa-us%2Fcart%2Fitems%2FeGiftCardAdd%3FstoreId%3D10051%26catalogId%3D10901%26langId%3D-1%26categoryId%3D12220%26eGCRedirect%3Dtrue%26bagservice%3Dtrue",
+      card: { label: "Abercrombie & Fitch", color: "#1c2a3a" },
+    },
     {
       name: "Elwood gift card",
       category: "Gift cards",
