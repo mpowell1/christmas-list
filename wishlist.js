@@ -217,5 +217,13 @@ window.WISHLIST = {
     { name: "Abercrombie & Fitch gift card", category: "Gift cards", card: { label: "Abercrombie & Fitch", color: "#1c2a3a" } },
     { name: "Cabela's or Bass Pro gift card", category: "Gift cards", card: { label: "Cabela's or Bass Pro", color: "#2e3b2a" } },
     { name: "The Spot Louisville gift card", category: "Gift cards", card: { label: "The Spot Louisville", color: "#3a2f2a" } },
+    {
+      name: "Elwood gift card",
+      category: "Gift cards",
+      link: "https://elwoodclothing.com/products/gift-card",
+      image: "https://cdn.shopify.com/s/files/1/0251/8439/files/gift-card-1.jpg?v=1788467674&width=1000",
+      bg: "#dcdddf",
+      fill: true,
+    },
   ],
 };
