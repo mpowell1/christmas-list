@@ -221,9 +221,7 @@ window.WISHLIST = {
       name: "Elwood gift card",
       category: "Gift cards",
       link: "https://elwoodclothing.com/products/gift-card",
-      image: "https://cdn.shopify.com/s/files/1/0251/8439/files/gift-card-1.jpg?v=1788467674&width=1000",
-      bg: "#dcdddf",
-      fill: true,
+      card: { label: "Elwood", color: "#262d52" },
     },
   ],
 };
